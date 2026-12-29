@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { notes } from "../../data/notes";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -12,7 +14,7 @@ import { subjectData } from "../../data/sub";
 export default function Subjects() {
   const [selectedYear, setSelectedYear] = useState(null);
   const [selectedSemester, setSelectedSemester] = useState(null);
-  const [loading, setLoading] = useState(false);
+
 
   const yearSemesters = {
     "1": ["1-1", "1-2"],
@@ -22,13 +24,7 @@ export default function Subjects() {
 
   
   const handleSemesterClick = (sem) => {
-    setLoading(true);
-    setSelectedSemester(null);
-
-    setTimeout(() => {
-      setSelectedSemester(sem);
-      setLoading(false);
-    }, 600);
+    setSelectedSemester(sem);
   };
 
   return (
@@ -130,22 +126,11 @@ export default function Subjects() {
           </div>
         )}
 
-        {/* LOADING */}
-        {loading && (
-          <div className="flex justify-center mt-10">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 1 }}
-              className="w-10 h-10 border-4 border-red-500 border-t-transparent rounded-full"
-            />
-          </div>
-        )}
-
         {/* SUBJECT DISPLAY */}
         <AnimatePresence mode="wait">
           {selectedSemester &&
             subjectData[selectedSemester] &&
-            !loading && (
+            (
               <motion.div
                 key={selectedSemester}
                 initial={{ opacity: 0 }}
@@ -216,10 +201,12 @@ function SubjectCard({ subject, type }) {
         {type} Subject
       </p>
 
-      <button className="mt-4 flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
-        <FaFilePdf />
-        View PDF
-      </button>
+      {notes.some(n => n.subject === subject) ? (
+        <Link className="mt-4 inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm"
+          to={"/student/pdfs?q=" + encodeURIComponent(subject)}>
+          <FaFilePdf /> View notes
+        </Link>
+      ) : <p className="mt-4 text-sm text-gray-500">No notes available yet</p>}
     </motion.div>
   );
 }

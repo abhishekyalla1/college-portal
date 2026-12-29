@@ -1,9 +1,11 @@
+import { Link } from "react-router-dom";
+import { notes } from "../../data/notes";
 import {
   FaGraduationCap,
   FaBookOpen,
   FaFilePdf,
   FaBell,
-  FaDownload,
+
   FaCalendarAlt,
 } from "react-icons/fa";
 
@@ -42,13 +44,13 @@ export default function StudentDashboard() {
           <p className="text-gray-500 text-sm">6 Active Subjects</p>
         </div>
 
-        {/* Recent PDFs */}
+        {/* Notes & PDFs */}
         <div className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition">
           <div className="bg-pink-500 text-white w-12 h-12 flex items-center justify-center rounded-xl mb-4 shadow">
             <FaFilePdf />
           </div>
-          <h3 className="font-semibold text-lg">Recent PDFs</h3>
-          <p className="text-gray-500 text-sm">12 Documents</p>
+          <h3 className="font-semibold text-lg">Notes & PDFs</h3>
+          <p className="text-gray-500 text-sm"><Link className="underline" to="/student/pdfs">Browse {notes.length} practice sheets</Link></p>
         </div>
 
         {/* Notifications */}
@@ -65,61 +67,14 @@ export default function StudentDashboard() {
       {/* Middle Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
 
-        {/* Recent Activity */}
-        <div className="col-span-2 bg-white p-6 rounded-2xl shadow-sm">
-          <div className="flex items-center gap-3 mb-6">
-            <FaFilePdf className="text-red-500" />
-            <h2 className="text-xl font-semibold">Recent Activity</h2>
-          </div>
-
-          <div className="space-y-4">
-
-            <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-2xl shadow-sm">
-              <div className="flex items-center gap-4">
-                <div className="bg-red-500 text-white w-10 h-10 flex items-center justify-center rounded-lg">
-                  <FaDownload />
-                </div>
-                <div>
-                  <p className="font-medium">Chapter 5.pdf</p>
-                  <p className="text-sm text-gray-500">
-                    Data Structures • Downloaded
-                  </p>
-                </div>
-              </div>
-              <span className="text-sm text-gray-400">2 hours ago</span>
-            </div>
-
-            <div className="flex items-center justify-between bg-gray-50 p-4 rounded-xl">
-              <div className="flex items-center gap-4">
-                <div className="bg-red-500 text-white w-10 h-10 flex items-center justify-center rounded-lg">
-                  <FaDownload />
-                </div>
-                <div>
-                  <p className="font-medium">Process Management.pdf</p>
-                  <p className="text-sm text-gray-500">
-                    Operating Systems • Viewed
-                  </p>
-                </div>
-              </div>
-              <span className="text-sm text-gray-400">5 hours ago</span>
-            </div>
-
-            <div className="flex items-center justify-between bg-gray-50 p-4 rounded-xl">
-              <div className="flex items-center gap-4">
-                <div className="bg-red-500 text-white w-10 h-10 flex items-center justify-center rounded-lg">
-                  <FaDownload />
-                </div>
-                <div>
-                  <p className="font-medium">SQL Queries.pdf</p>
-                  <p className="text-sm text-gray-500">
-                    DBMS • Downloaded
-                  </p>
-                </div>
-              </div>
-              <span className="text-sm text-gray-400">1 day ago</span>
-            </div>
-
-          </div>
+        <div className="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm">
+          <h2 className="text-xl font-semibold mb-4">Study shortcuts</h2>
+          {notes.map(n => (
+            <Link key={n.id} to={"/student/pdfs?q="+encodeURIComponent(n.title)}
+              className="block border-t py-3 text-gray-800 hover:underline">
+              {n.title} <span className="text-sm text-gray-500"> · {n.subject}</span>
+            </Link>
+          ))}
         </div>
 
         {/* Upcoming */}
@@ -158,8 +113,8 @@ export default function StudentDashboard() {
 
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div>
-            <p className="text-4xl font-bold text-red-500">24</p>
-            <p className="text-gray-500">PDFs Downloaded</p>
+            <Link className="text-red-700 underline" to="/student/pdfs?saved=1">View saved notes</Link>
+            <p className="text-gray-500">On this browser</p>
           </div>
           <div>
             <p className="text-4xl font-bold text-orange-500">6</p>

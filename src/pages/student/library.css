@@ -1,0 +1,25 @@
+.notes-library{background:#faf7f2;color:#173337;border-radius:22px;padding:clamp(14px,3vw,38px);max-width:1200px;margin:auto;container-type:inline-size}
+.notes-library h1,.notes-library h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.035em}
+.notes-library h1{font-size:clamp(36px,6vw,60px);margin:12px 0}
+.notes-library h2{font-size:27px;margin:6px 0 24px}
+.notes-library small{color:#99412b;font-weight:700;letter-spacing:.1em;font-size:11px}
+.notes-library p,.notes-count{color:#526665}
+.notes-tools,.notes-count,.notes-actions,.notes-tools label,.notes-library button,.notes-library a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.notes-tools{margin:26px 0 12px}
+.notes-tools label,.notes-tools select,.notes-tools button{border:1px solid #cbd6d0;border-radius:12px;background:white;min-height:46px;padding:10px 12px;font-size:14px}
+.notes-tools label{flex:1 1 235px;flex-wrap:nowrap}
+.notes-tools input{min-width:0;width:100%;background:transparent}
+.notes-tools button[aria-pressed=true],.notes-actions button{background:#173337;color:white}
+.notes-count{justify-content:space-between;font-size:14px}
+.notes-count button,.notes-library a,.notes-library summary{color:#993e24;font-weight:600;cursor:pointer;min-height:42px;padding:8px}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin-top:14px}
+.notes-library article{display:flex;flex-direction:column;background:white;border:1px solid #e6ded4;border-radius:16px;padding:12px 20px 20px;box-shadow:0 3px 6px #17333706}
+.notes-library article p{font-size:14px;margin-top:10px}
+.notes-actions{margin-top:auto;justify-content:space-between;font-size:14px}
+.notes-actions button{padding:11px 16px;border-radius:9px}
+.notes-library :is(button,a,summary):hover{text-decoration:underline}
+.notes-library dialog{margin:auto;width:min(92vw,600px);padding:clamp(16px,4vw,32px);border-radius:20px;color:#173337;max-height:90dvh}
+.notes-library dialog::backdrop{background:#112e32a8}
+.notes-library pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f1;padding:16px;border-radius:10px;font-size:14px;margin:20px 0}
+.notes-library details{margin:12px 0 20px}
+@container(max-width:440px){.notes-tools label{flex-basis:100%}.notes-tools select,.notes-tools button{flex:auto;justify-content:center;padding:8px;font-size:13px}}
